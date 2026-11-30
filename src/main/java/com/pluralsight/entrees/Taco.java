@@ -1,8 +1,10 @@
 package com.pluralsight.entrees;
 
+import com.pluralsight.toppings.PremiumToppings;
+
 import java.math.BigDecimal;
 
-public class Taco extends Entree{
+public class Taco extends Entree {
 
     //inheritance from entree parent
     public Taco(String shell, boolean salsa, boolean queso, int quantity) {
@@ -10,6 +12,7 @@ public class Taco extends Entree{
         this.quantity = quantity;
 
     }
+
     //Taco specific parameters
     private int quantity;
 
@@ -21,5 +24,49 @@ public class Taco extends Entree{
     public BigDecimal getPrice() {
 
         BigDecimal price;
+
+        // if loop for taco original price and quantity
+        if (quantity == 1) {
+            price = new BigDecimal("3.50");
+        } else if (quantity == 3) {
+            price = new BigDecimal("5.00");
+        } else {
+            throw new IllegalArgumentException("Invalid taco quantity");
+        }
+
+        //adds charges for premium toppings
+
+        for (PremiumToppings topping : getPremiumToppings()) {
+            price = price.add(topping.getPrice());
+
+
+        }
+        return price;
+
+    }
+
+    private BigDecimal getPremiumToppingPrice(PremiumToppings topping) {
+
+        if (topping.getType().equalsIgnoreCase("meat")) {
+
+            if (quantity == 1) {
+
+                //checking for extra meat
+                if (topping.isExtra()) {
+                    return new BigDecimal("0.50");
+                } else {
+                    return new BigDecimal("1.00");
+                }
+
+            } else if (quantity == 3) {
+                if (topping.isExtra()) {
+                    return new BigDecimal("1.00");
+                } else {
+                return new BigDecimal("2.00");
+            }
+
+        } else if (topping.getType().equalsIgnoreCase("cheese")) {
+
+        }
     }
 }
