@@ -4,6 +4,7 @@ import com.pluralsight.toppings.PremiumToppings;
 import com.pluralsight.toppings.RegularToppings;
 
 import java.util.ArrayList;
+import java.math.BigDecimal;
 
 public abstract class Entree {
 
@@ -50,4 +51,14 @@ public abstract class Entree {
     public void setQueso(boolean queso) {
         this.queso = queso;
     }
+
+    public void addRegularTopping(RegularToppings topping) {
+        regularToppings.add(topping);
+    }
+
+    public void addPremiumToppings(PremiumToppings topping) {
+        premiumToppings.add(topping);
+    }
+
+    public abstract BigDecimal getPrice();
 }
