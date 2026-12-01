@@ -67,6 +67,25 @@ public class Taco extends Entree {
 
         } else if (topping.getType().equalsIgnoreCase("cheese")) {
 
+                if (quantity == 1) {
+
+                    if (topping.isExtra()) {
+                        return new BigDecimal("0.75");
+                    } else {
+                        return new BigDecimal("0.30");
+                    }
+                }else if (quantity == 3) {
+
+                    if (topping.isExtra()) {
+                        return new BigDecimal("1.5");
+                    } else {
+                        return new BigDecimal("0.60");
+                    }
+
+                }
+            }
+
+
         }
     }
 }
