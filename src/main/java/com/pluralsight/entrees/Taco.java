@@ -25,7 +25,7 @@ public class Taco extends Entree {
 
         BigDecimal price;
 
-        // if loop for taco original price and quantity
+        // getting the price based on taco and quantity
         if (quantity == 1) {
             price = new BigDecimal("3.50");
         } else if (quantity == 3) {
@@ -37,12 +37,11 @@ public class Taco extends Entree {
         //adds charges for premium toppings
 
         for (PremiumToppings topping : getPremiumToppings()) {
-            price = price.add(topping.getPrice());
+            price = price.add(getPremiumToppingPrice(topping));
 
 
         }
         return price;
-
     }
 
     private BigDecimal getPremiumToppingPrice(PremiumToppings topping) {
@@ -50,42 +49,41 @@ public class Taco extends Entree {
         if (topping.getType().equalsIgnoreCase("meat")) {
 
             if (quantity == 1) {
-
                 //checking for extra meat
                 if (topping.isExtra()) {
-                    return new BigDecimal("0.50");
+                    return new BigDecimal("1.50");
                 } else {
                     return new BigDecimal("1.00");
                 }
 
             } else if (quantity == 3) {
                 if (topping.isExtra()) {
-                    return new BigDecimal("1.00");
+                    return new BigDecimal("3.00");
                 } else {
-                return new BigDecimal("2.00");
+                    return new BigDecimal("2.00");
+                }
             }
-
         } else if (topping.getType().equalsIgnoreCase("cheese")) {
 
                 if (quantity == 1) {
-
+                    //check for xtra cheese
                     if (topping.isExtra()) {
-                        return new BigDecimal("0.75");
+                        return new BigDecimal("1.05");
                     } else {
-                        return new BigDecimal("0.30");
+                        return new BigDecimal("0.75");
                     }
                 }else if (quantity == 3) {
 
                     if (topping.isExtra()) {
-                        return new BigDecimal("1.5");
+                        return new BigDecimal("2.10");
                     } else {
-                        return new BigDecimal("0.60");
+                        return new BigDecimal("1.50");
                     }
-
                 }
-            }
-
-
         }
+                //exception handling for prem toppings
+            throw new IllegalArgumentException("Invalid premium topping / taco quantity");
     }
 }
+
+
