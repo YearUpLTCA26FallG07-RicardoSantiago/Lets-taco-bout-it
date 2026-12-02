@@ -196,7 +196,7 @@ public class UserInterface {
                 default ->throw new IllegalArgumentException("Invalid meat selection");
             };
             //check for extra meat
-               System.out.println("Would you like extra" + meat + "?");
+               System.out.println("Would you like extra " + meat + "?");
                System.out.println("[1] Yes");
                System.out.println("[2] No");
 
@@ -212,6 +212,63 @@ public class UserInterface {
 
                taco.addPremiumToppings(new PremiumToppings(meat, "meat", extraMeat));
 
+        System.out.println("""
+                        *********************************************************
+                        *                   CHEESE SELECTION                    *
+                        *********************************************************
+                        *                                                       *
+                        *  [1] Queso Fresco                                     *
+                        *  [2] Oaxaca                                           *
+                        *  [3] Cotija                                           *
+                        *  [4] Cheddar                                          *
+                        *                                                       *
+                        *********************************************************
+                        *  [0] No Cheese                                        *
+                        *********************************************************
+                """);
+
+        int cheeseChoice = Console.promptForInt("Select which cheese you would like: ");
+
+        while (cheeseChoice <0 || cheeseChoice > 4) {
+            System.out.println("Error, select an option listed above");
+            cheeseChoice = Console.promptForInt("Select which cheese you would like: ");
+        }
+
+        String cheese = switch (cheeseChoice) {
+            case 1-> "Queso Fresco";
+            case 2-> "Oaxaca";
+            case 3-> "Cotija";
+            case 4-> "Cheddar";
+            case 0-> "No Cheese";
+            default -> throw new IllegalArgumentException("Invalid cheese selection");
+        };
+
+        if (cheeseChoice !=0) {
+            //check for extra cheese
+            System.out.println("Would you like extra " + cheese + "?");
+            System.out.println("[1] Yes");
+            System.out.println("[2] No");
+
+            int extraCheeseChoice = Console.promptForInt("Enter your choice: ");
+
+            while (extraCheeseChoice != 1 && extraCheeseChoice != 2) {
+                System.out.println("Error, select an option listed above");
+                extraCheeseChoice = Console.promptForInt("Enter your choice: ");
+            }
+
+            //makes the selection into a boolean
+            boolean extraCheese = extraCheeseChoice == 1;
+
+            taco.addPremiumToppings(new PremiumToppings(cheese, "cheese", extraCheese));
+
+        }
+
+
+
+
+
+
+//step three builder toppings
 int toppingChoice;
 
 do {
@@ -255,6 +312,12 @@ do {
 
         } while (toppingChoice !=0);
 
+
+
+
+
+         //step four builder salsa
+
         //asking to add regular topping of salsa
         String salsaChoice = Console.promptForString("Would you like to add salsa? (Yes/No): ");
 
@@ -265,6 +328,8 @@ do {
 
         boolean salsa = salsaChoice.equalsIgnoreCase("yes");
         taco.setSalsa(salsa);
+
+        //step five builder queso
 
         //asking to add regular topping of queso
 
@@ -291,5 +356,7 @@ do {
         }
         System.out.println("Price: $" + taco.getPrice());
         System.out.println("**********************************");
+
+
     }
 }
