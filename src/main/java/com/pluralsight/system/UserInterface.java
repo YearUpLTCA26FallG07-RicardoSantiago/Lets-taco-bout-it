@@ -1,6 +1,9 @@
 package com.pluralsight.system;
 
 import com.pluralsight.entrees.Taco;
+import com.pluralsight.toppings.RegularToppings;
+
+import java.math.BigDecimal;
 
 public class UserInterface {
 
@@ -152,6 +155,8 @@ public class UserInterface {
             case 4 -> "Bowl";
             default -> throw new IllegalArgumentException("Invalid shell selection");
         };
+
+
         //asking to add regular topping of salsa
         String salsaChoice = Console.promptForString("Would you like to add salsa? (Yes/No): ");
 
@@ -163,18 +168,76 @@ public class UserInterface {
         boolean salsa = salsaChoice.equalsIgnoreCase("yes");
 
 
+
         //asking to add regular topping of salsa
 
         String quesoChoice = Console.promptForString("would you like to add queso: ");
 
         while (!quesoChoice.equalsIgnoreCase("yes") && !quesoChoice.equalsIgnoreCase("no")) {
             System.out.println("Please enter a valid input.");
-            quesoChoice = Console.promptForString("Would you like salsa? (Yes/No): ");
+            quesoChoice = Console.promptForString("Would you like queso? (Yes/No): ");
 
         }
         boolean queso = quesoChoice.equalsIgnoreCase("yes");
 
-        Taco taco = new Taco(shell,salsa,queso,quantity);
-        System.out.println(taco);
+        //Taco taco = new Taco(shell,salsa,queso,quantity);
+
+        int toppingChoice;
+
+        do {
+
+            System.out.println("""
+                    *********************************************************
+                    *               REGULAR TOPPING SELECTION               *
+                    *********************************************************
+                    *                                                       *
+                    *  [1] Lettuce                                          *
+                    *  [2] Cilantro                                         *
+                    *  [3] Onions                                           *
+                    *  [4] Tomatoes                                         *
+                    *  [5] Jalapenos                                        *
+                    *  [6] Radishes                                         *
+                    *  [7] Pico de Gallo                                    *
+                    *  [8] Guacamole                                        *
+                    *  [9] Corn                                             *
+                    *                                                       *
+                    *  All regular toppings are included!                   *
+                    *********************************************************
+                    *  [0] Finish Regular Topping Selection                 *
+                    *********************************************************
+                    """);
+            toppingChoice = Console.promptForInt("Select what toppings you would like to add : ");
+
+            switch (toppingChoice) {
+
+                case 1 -> taco.addRegularTopping(new RegularToppings("Lettuce", BigDecimal.ZERO));
+                case 2 -> taco.addRegularTopping(new RegularToppings("Cilantro", BigDecimal.ZERO));
+                case 3 -> taco.addRegularTopping(new RegularToppings("Onions", BigDecimal.ZERO));
+                case 4 -> taco.addRegularTopping(new RegularToppings("Tomatoes", BigDecimal.ZERO));
+                case 5 -> taco.addRegularTopping(new RegularToppings("Jalapenos", BigDecimal.ZERO));
+                case 6 -> taco.addRegularTopping(new RegularToppings("Radishes", BigDecimal.ZERO));
+                case 7 -> taco.addRegularTopping(new RegularToppings("Pico de Gallo", BigDecimal.ZERO));
+                case 8 -> taco.addRegularTopping(new RegularToppings("Guacamole", BigDecimal.ZERO));
+                case 9 -> taco.addRegularTopping(new RegularToppings("Corn", BigDecimal.ZERO));
+                case 0 -> System.out.println("Basic toppings finished");
+                default -> System.out.println("Error, pick a choice listed above");
+            }
+
+        } while (toppingChoice !=0);
+
+        //summary of taco so far
+        System.out.println("********** TACO SUMMARY **********");
+        System.out.println("Quantity: " + taco.getQuantity());
+        System.out.println("Shell: " + taco.getShell());
+        System.out.println("Salsa: " + (taco.isSalsa() ? "Yes" : "No"));
+        System.out.println("Queso: " + (taco.isQueso() ? "Yes" : "No"));
+
+        System.out.println("Regular Toppings:");
+
+        for (RegularToppings topping : taco.getRegularToppings()) {
+            System.out.println("-" + topping.getName());
+        }
+        System.out.println("Price: $" + taco.getPrice());
+        System.out.println("**********************************");
     }
 }

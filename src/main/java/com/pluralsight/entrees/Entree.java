@@ -53,6 +53,14 @@ public abstract class Entree {
     }
 
     public void addRegularTopping(RegularToppings topping) {
+
+        //loop to make sure no duplicates get added
+        for (RegularToppings existingTopping : regularToppings) {
+            if (existingTopping.getName().equalsIgnoreCase(topping.getName())) {
+                System.out.println("This topping is already on your item");
+                return;
+            }
+        }
         regularToppings.add(topping);
     }
 
