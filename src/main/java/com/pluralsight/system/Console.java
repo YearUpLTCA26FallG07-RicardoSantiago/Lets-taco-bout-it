@@ -1,4 +1,4 @@
-package com.pluralsight;
+package com.pluralsight.system;
 
 import java.util.Scanner;
 
