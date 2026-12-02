@@ -1,6 +1,7 @@
 package com.pluralsight.system;
 
 import com.pluralsight.entrees.Taco;
+import com.pluralsight.toppings.PremiumToppings;
 import com.pluralsight.toppings.RegularToppings;
 
 import java.math.BigDecimal;
@@ -120,6 +121,9 @@ public class UserInterface {
         if (quantity == 0) {
             return;
         }
+
+        //step one of builder choose a shell
+
         System.out.println("""
                 *********************************************************
                 *                    SHELL SELECTION                    *
@@ -156,37 +160,63 @@ public class UserInterface {
             default -> throw new IllegalArgumentException("Invalid shell selection");
         };
 
+        Taco taco = new Taco(shell, false, false, quantity);
 
-        //asking to add regular topping of salsa
-        String salsaChoice = Console.promptForString("Would you like to add salsa? (Yes/No): ");
-
-        while (!salsaChoice.equalsIgnoreCase("yes") && !salsaChoice.equalsIgnoreCase("no")) {
-            System.out.println("Please enter a valid input.");
-            salsaChoice = Console.promptForString("Would you like salsa? (Yes/No): ");
-        }
-
-        boolean salsa = salsaChoice.equalsIgnoreCase("yes");
-
-
-
-        //asking to add regular topping of salsa
-
-        String quesoChoice = Console.promptForString("would you like to add queso: ");
-
-        while (!quesoChoice.equalsIgnoreCase("yes") && !quesoChoice.equalsIgnoreCase("no")) {
-            System.out.println("Please enter a valid input.");
-            quesoChoice = Console.promptForString("Would you like queso? (Yes/No): ");
-
-        }
-        boolean queso = quesoChoice.equalsIgnoreCase("yes");
-
-        //Taco taco = new Taco(shell,salsa,queso,quantity);
-
-        int toppingChoice;
-
-        do {
+        //step two of builder choose a meat type
 
             System.out.println("""
+                    *********************************************************
+                    *                    MEAT SELECTION                     *
+                    *********************************************************
+                    *                                                       *
+                    *  [1] pollo                                            *
+                    *  [2] carnitas                                         *
+                    *  [3] pescado                                          *
+                    *  [4] Chorizo                                          *
+                    *  [5] Al Pastor                                        *
+                    *  [6] Carne Asada                                      *
+                    *                                                       *
+                    *********************************************************
+            """);
+           int meatChoice = Console.promptForInt("Select which meat you would like: ");
+
+           while (meatChoice <1 || meatChoice > 6) {
+               System.out.println("Error, select an option listed above");
+               meatChoice = Console.promptForInt("Select which meat you would like: ");
+
+        }
+
+            String meat = switch (meatChoice) {
+                case 1-> "Pollo";
+                case 2-> "Carnitas";
+                case 3-> "Pescado";
+                case 4-> "Chorizo";
+                case 5-> "Al Pastor";
+                case 6-> "Carne Asada";
+                default ->throw new IllegalArgumentException("Invalid meat selection");
+            };
+            //check for extra meat
+               System.out.println("Would you like extra" + meat + "?");
+               System.out.println("[1] Yes");
+               System.out.println("[2] No");
+
+               int extraMeatChoice = Console.promptForInt("Enter your choice: ");
+
+               while (extraMeatChoice != 1 && extraMeatChoice != 2) {
+                   System.out.println("Error, select an option listed above");
+                   extraMeatChoice = Console.promptForInt("Enter your choice: ");
+               }
+
+               //makes the selection into a boolean
+               boolean extraMeat = extraMeatChoice == 1;
+
+               taco.addPremiumToppings(new PremiumToppings(meat, "meat", extraMeat));
+
+int toppingChoice;
+
+do {
+
+    System.out.println("""
                     *********************************************************
                     *               REGULAR TOPPING SELECTION               *
                     *********************************************************
@@ -206,7 +236,7 @@ public class UserInterface {
                     *  [0] Finish Regular Topping Selection                 *
                     *********************************************************
                     """);
-            toppingChoice = Console.promptForInt("Select what toppings you would like to add : ");
+            toppingChoice = Console.promptForInt("Select what toppings you would like to add: ");
 
             switch (toppingChoice) {
 
@@ -225,6 +255,28 @@ public class UserInterface {
 
         } while (toppingChoice !=0);
 
+        //asking to add regular topping of salsa
+        String salsaChoice = Console.promptForString("Would you like to add salsa? (Yes/No): ");
+
+        while (!salsaChoice.equalsIgnoreCase("yes") && !salsaChoice.equalsIgnoreCase("no")) {
+            System.out.println("Please enter a valid input.");
+            salsaChoice = Console.promptForString("Would you like salsa? (Yes/No): ");
+        }
+
+        boolean salsa = salsaChoice.equalsIgnoreCase("yes");
+        taco.setSalsa(salsa);
+
+        //asking to add regular topping of queso
+
+        String quesoChoice = Console.promptForString("would you like to add queso: ");
+
+        while (!quesoChoice.equalsIgnoreCase("yes") && !quesoChoice.equalsIgnoreCase("no")) {
+            System.out.println("Please enter a valid input.");
+            quesoChoice = Console.promptForString("Would you like queso? (Yes/No): ");
+
+        }
+        boolean queso = quesoChoice.equalsIgnoreCase("yes");
+        taco.setQueso(queso);
         //summary of taco so far
         System.out.println("********** TACO SUMMARY **********");
         System.out.println("Quantity: " + taco.getQuantity());
