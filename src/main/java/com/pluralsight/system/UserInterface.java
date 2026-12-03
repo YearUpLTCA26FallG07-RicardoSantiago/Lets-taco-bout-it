@@ -713,6 +713,14 @@ do {
             case 3 -> "Large";
             default -> throw new IllegalArgumentException("Invalid size selection");
         };
+        //making new drink object showing it to user and adding it to the system
+        Drink drink = new Drink(name,size);
+
+        System.out.println("********** DRINK SUMMARY **********");
+        System.out.println("Drink: " + drink.getName());
+        System.out.println("Size: " + drink.getSize());
+
+        order.addDrink(drink);
     }
 }
 
