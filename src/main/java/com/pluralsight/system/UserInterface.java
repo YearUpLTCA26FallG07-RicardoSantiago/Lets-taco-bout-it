@@ -212,6 +212,8 @@ public class UserInterface {
 
                taco.addPremiumToppings(new PremiumToppings(meat, "meat", extraMeat));
 
+        //step three of builder choose a cheese type
+
         System.out.println("""
                         *********************************************************
                         *                   CHEESE SELECTION                    *
@@ -263,12 +265,7 @@ public class UserInterface {
 
         }
 
-
-
-
-
-
-//step three builder toppings
+//step four builder select regular toppings
 int toppingChoice;
 
 do {
@@ -346,13 +343,24 @@ do {
         System.out.println("********** TACO SUMMARY **********");
         System.out.println("Quantity: " + taco.getQuantity());
         System.out.println("Shell: " + taco.getShell());
-        System.out.println("Salsa: " + (taco.isSalsa() ? "Yes" : "No"));
-        System.out.println("Queso: " + (taco.isQueso() ? "Yes" : "No"));
 
         System.out.println("Regular Toppings:");
 
         for (RegularToppings topping : taco.getRegularToppings()) {
-            System.out.println("-" + topping.getName());
+            System.out.println("- " + topping.getName());
+        }
+
+        System.out.println("Premium Toppings: ");
+
+        for (PremiumToppings topping : taco.getPremiumToppings()) {
+            System.out.println("- " + topping.getName());
+        }
+
+        if (taco.isSalsa()) {
+            System.out.println("Salsa: Yes");
+        }
+        if (taco.isQueso()) {
+            System.out.println("Queso: Yes");
         }
         System.out.println("Price: $" + taco.getPrice());
         System.out.println("**********************************");
