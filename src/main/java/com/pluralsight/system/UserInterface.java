@@ -4,6 +4,7 @@ import com.pluralsight.entrees.Taco;
 import com.pluralsight.toppings.PremiumToppings;
 import com.pluralsight.toppings.RegularToppings;
 import com.pluralsight.entrees.Burrito;
+import com.pluralsight.additionals.Drink;
 
 import java.math.BigDecimal;
 
@@ -79,7 +80,7 @@ public class UserInterface {
             switch (choice) {
                 case 1 -> addTaco(order);
 
-                case 2 -> System.out.println("Adding burrito...");
+                case 2 -> addBurrito(order);
 
                 case 3 -> System.out.println("Adding drink...");
 
@@ -596,7 +597,7 @@ do {
         boolean queso = quesoChoice.equalsIgnoreCase("yes");
         burrito.setQueso(queso);
         //summary of burrito so far
-        System.out.println("********** TACO SUMMARY **********");
+        System.out.println("********** BURRITO SUMMARY **********");
         System.out.println("Shell: " + burrito.getShell());
 
         System.out.println("Regular Toppings:");
@@ -609,7 +610,7 @@ do {
 
         for (PremiumToppings topping : burrito.getPremiumToppings()) {
             if(topping.isExtra()){
-                System.out.println("- " + topping.getName() + " is extra");
+                System.out.println("- " + topping.getName() + " (Extra)");
             } else {
                 System.out.println("- " + topping.getName());
             }
@@ -625,10 +626,93 @@ do {
 
         System.out.println("Price: $" + burrito.getPrice());
         System.out.println("**********************************");
-        //adds the order of taco into the system
+        //adds the order of burrito into the system
         order.addEntree(burrito);
-        System.out.println("Success! Taco has been added to the cart.");
+        System.out.println("Success! Burrito has been added to the cart.");
         System.out.println("**********************************");
+    }
+
+    public void addDrink(Order order) {
+
+        System.out.println("""
+                *********************************************************
+                *                    DRINK SELECTION                    *
+                *********************************************************
+                *                                                       *
+                *  [1] Coca-Cola                                        *
+                *  [2] Diet Coke                                        *
+                *  [3] Coke Zero                                        *
+                *  [4] Dr Pepper                                        *
+                *  [5] Sprite                                           *
+                *  [6] Ginger ale                                       *
+                *  [7] Root Beer                                        *
+                *  [8] Fanta Orange                                     *
+                *  [9] Fuze tea                                         *
+                *  [10] Mountain Dew                                    *
+                *  [11] Water                                           *
+                *                                                       *
+                *********************************************************
+                *  [0] No Drink                                         *
+                *********************************************************
+                """);
+
+        int drinkChoice = Console.promptForInt("Select which drink you would like: ");
+
+        while (drinkChoice < 0 || drinkChoice > 11) {
+            System.out.println("Error, select an option listed above");
+            drinkChoice = Console.promptForInt("Select which drink you would like: ");
+        }
+        // opt for no drink
+        if (drinkChoice == 11) {
+            return;
+        }
+
+        String name = switch (drinkChoice) {
+            case 1 -> "Coca-Cola";
+            case 2 -> "Diet Coke";
+            case 3 -> "Coke Zero";
+            case 4 -> "Dr Pepper";
+            case 5 -> "Sprite";
+            case 6 -> "Ginger ale";
+            case 7 -> "Root Beer";
+            case 8 -> "Fanta Orange";
+            case 9 -> "Fuze tea";
+            case 10 -> "Mountain Dew";
+            case 11 -> "Water";
+            default -> throw new IllegalArgumentException("Invalid drink selection");
+        };
+        System.out.println("""
+
+                *********************************************************
+                *                    SIZE SELECTION                     *
+                *********************************************************
+                *                                                       *
+                *  [1] Small                                    $2.00   *
+                *  [2] Medium                                   $2.50   *
+                *  [3] Large                                    $3.00   *
+                *                                                       *
+                *********************************************************
+                *  [0] Cancel Drink                                     *
+                *********************************************************
+                """);
+
+        int drinkSize = Console.promptForInt("Select which size you would like: ");
+
+        while (drinkSize < 0 || drinkSize > 3) {
+            System.out.println("Error, select an option listed above");
+            drinkSize = Console.promptForInt("Select which size you would like: ");
+        }
+        // opt for no drink
+        if (drinkSize == 0) {
+            return;
+        }
+
+        String size = switch (drinkSize) {
+            case 1 -> "Small";
+            case 2 -> "Medium";
+            case 3 -> "Large";
+            default -> throw new IllegalArgumentException("Invalid size selection");
+        };
     }
 }
 
