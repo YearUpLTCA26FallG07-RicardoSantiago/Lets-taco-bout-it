@@ -82,7 +82,7 @@ public class UserInterface {
 
                 case 2 -> addBurrito(order);
 
-                case 3 -> System.out.println("Adding drink...");
+                case 3 -> addDrink(order);
 
                 case 4 -> System.out.println("Adding chips and salsa...");
 
@@ -663,7 +663,7 @@ do {
             drinkChoice = Console.promptForInt("Select which drink you would like: ");
         }
         // opt for no drink
-        if (drinkChoice == 11) {
+        if (drinkChoice == 0) {
             return;
         }
 
@@ -719,8 +719,12 @@ do {
         System.out.println("********** DRINK SUMMARY **********");
         System.out.println("Drink: " + drink.getName());
         System.out.println("Size: " + drink.getSize());
+        System.out.println("Price: $" + drink.getPrice());
+        System.out.println("**********************************");
 
         order.addDrink(drink);
+        System.out.println("Success! Drink has been added to the cart.");
+        System.out.println("**********************************");
     }
 }
 
