@@ -3,6 +3,7 @@ package com.pluralsight.system;
 import com.pluralsight.entrees.Taco;
 import com.pluralsight.toppings.PremiumToppings;
 import com.pluralsight.toppings.RegularToppings;
+import com.pluralsight.entrees.Burrito;
 
 import java.math.BigDecimal;
 
@@ -132,7 +133,6 @@ public class UserInterface {
                 *  [1] Corn                                             *
                 *  [2] Flour                                            *
                 *  [3] Hard Shell                                       *
-                *  [4] Bowl                                             *
                 *                                                       *
                 *********************************************************
                 *  [0] Cancel Taco                                      *
@@ -141,7 +141,7 @@ public class UserInterface {
         int shellChoice = Console.promptForInt("What kind of shell would you like: ");
 
         //making only valid prompts 0-4
-        while (shellChoice < 0 || shellChoice > 4) {
+        while (shellChoice < 0 || shellChoice > 3) {
             System.out.println("Error, select from the above choices");
             shellChoice = Console.promptForInt("What kind of shell would you like: ");
 
@@ -156,7 +156,6 @@ public class UserInterface {
             case 1 -> "Corn";
             case 2 -> "Flour";
             case 3 -> "Hard Shell";
-            case 4 -> "Bowl";
             default -> throw new IllegalArgumentException("Invalid shell selection");
         };
 
@@ -353,7 +352,11 @@ do {
         System.out.println("Premium Toppings: ");
 
         for (PremiumToppings topping : taco.getPremiumToppings()) {
-            System.out.println("- " + topping.getName());
+            if(topping.isExtra()){
+                System.out.println("- " + topping.getName() + " is extra");
+            } else {
+                System.out.println("- " + topping.getName());
+            }
         }
 
         if (taco.isSalsa()) {
@@ -362,9 +365,272 @@ do {
         if (taco.isQueso()) {
             System.out.println("Queso: Yes");
         }
+
+
         System.out.println("Price: $" + taco.getPrice());
+        System.out.println("**********************************");
+        //adds the order of taco into the system
+        order.addEntree(taco);
+        System.out.println("Success! Taco has been added to the cart.");
         System.out.println("**********************************");
 
 
     }
+
+    public void addBurrito(Order order) {
+
+        //step one of builder choose a shell
+
+        System.out.println("""
+                *********************************************************
+                *                    SHELL SELECTION                    *
+                *********************************************************
+                *                                                       *
+                *  [1] Corn                                             *
+                *  [2] Flour                                            *
+                *  [3] Bowl                                             *
+                *                                                       *
+                *********************************************************
+                *  [0] Cancel Burrito                                   *
+                *********************************************************
+                """);
+        int shellChoice = Console.promptForInt("What kind of shell would you like: ");
+
+        //making only valid prompts 0-3
+        while (shellChoice < 0 || shellChoice > 3) {
+            System.out.println("Error, select from the above choices");
+            shellChoice = Console.promptForInt("What kind of shell would you like: ");
+
+        }
+        //allows order to be canceled
+        if (shellChoice == 0) {
+            return;
+        }
+
+        //switch to assign burrito shell
+        String shell = switch (shellChoice) {
+            case 1 -> "Corn";
+            case 2 -> "Flour";
+            case 3 -> "Bowl";
+            default -> throw new IllegalArgumentException("Invalid shell selection");
+        };
+
+        //makes a new burrito object with nno salsa or queso currenntly
+        Burrito burrito = new Burrito(shell, false,false);
+
+        //step two of builder choose a meat type
+
+        System.out.println("""
+                    *********************************************************
+                    *                    MEAT SELECTION                     *
+                    *********************************************************
+                    *                                                       *
+                    *  [1] pollo                                            *
+                    *  [2] carnitas                                         *
+                    *  [3] pescado                                          *
+                    *  [4] Chorizo                                          *
+                    *  [5] Al Pastor                                        *
+                    *  [6] Carne Asada                                      *
+                    *                                                       *
+                    *********************************************************
+            """);
+        int meatChoice = Console.promptForInt("Select which meat you would like: ");
+
+        while (meatChoice <1 || meatChoice > 6) {
+            System.out.println("Error, select an option listed above");
+            meatChoice = Console.promptForInt("Select which meat you would like: ");
+
+        }
+
+        String meat = switch (meatChoice) {
+            case 1-> "Pollo";
+            case 2-> "Carnitas";
+            case 3-> "Pescado";
+            case 4-> "Chorizo";
+            case 5-> "Al Pastor";
+            case 6-> "Carne Asada";
+            default ->throw new IllegalArgumentException("Invalid meat selection");
+        };
+        //check for extra meat
+        System.out.println("Would you like extra " + meat + "?");
+        System.out.println("[1] Yes");
+        System.out.println("[2] No");
+
+        int extraMeatChoice = Console.promptForInt("Enter your choice: ");
+
+        while (extraMeatChoice != 1 && extraMeatChoice != 2) {
+            System.out.println("Error, select an option listed above");
+            extraMeatChoice = Console.promptForInt("Enter your choice: ");
+        }
+
+        //makes the selection into a boolean
+        boolean extraMeat = extraMeatChoice == 1;
+
+        burrito.addPremiumToppings(new PremiumToppings(meat, "meat", extraMeat));
+
+        //step three of builder choose a cheese type
+
+        System.out.println("""
+                        *********************************************************
+                        *                   CHEESE SELECTION                    *
+                        *********************************************************
+                        *                                                       *
+                        *  [1] Queso Fresco                                     *
+                        *  [2] Oaxaca                                           *
+                        *  [3] Cotija                                           *
+                        *  [4] Cheddar                                          *
+                        *                                                       *
+                        *********************************************************
+                        *  [0] No Cheese                                        *
+                        *********************************************************
+                """);
+
+        int cheeseChoice = Console.promptForInt("Select which cheese you would like: ");
+
+        while (cheeseChoice <0 || cheeseChoice > 4) {
+            System.out.println("Error, select an option listed above");
+            cheeseChoice = Console.promptForInt("Select which cheese you would like: ");
+        }
+
+        String cheese = switch (cheeseChoice) {
+            case 1-> "Queso Fresco";
+            case 2-> "Oaxaca";
+            case 3-> "Cotija";
+            case 4-> "Cheddar";
+            case 0-> "No Cheese";
+            default -> throw new IllegalArgumentException("Invalid cheese selection");
+        };
+
+        if (cheeseChoice !=0) {
+            //check for extra cheese
+            System.out.println("Would you like extra " + cheese + "?");
+            System.out.println("[1] Yes");
+            System.out.println("[2] No");
+
+            int extraCheeseChoice = Console.promptForInt("Enter your choice: ");
+
+            while (extraCheeseChoice != 1 && extraCheeseChoice != 2) {
+                System.out.println("Error, select an option listed above");
+                extraCheeseChoice = Console.promptForInt("Enter your choice: ");
+            }
+
+            //makes the selection into a boolean
+            boolean extraCheese = extraCheeseChoice == 1;
+
+            burrito.addPremiumToppings(new PremiumToppings(cheese, "cheese", extraCheese));
+
+        }
+
+//step four builder select regular toppings
+        int toppingChoice;
+
+        do {
+
+            System.out.println("""
+                    *********************************************************
+                    *               REGULAR TOPPING SELECTION               *
+                    *********************************************************
+                    *                                                       *
+                    *  [1] Lettuce                                          *
+                    *  [2] Cilantro                                         *
+                    *  [3] Onions                                           *
+                    *  [4] Tomatoes                                         *
+                    *  [5] Jalapenos                                        *
+                    *  [6] Radishes                                         *
+                    *  [7] Pico de Gallo                                    *
+                    *  [8] Guacamole                                        *
+                    *  [9] Corn                                             *
+                    *                                                       *
+                    *  All regular toppings are included!                   *
+                    *********************************************************
+                    *  [0] Finish Regular Topping Selection                 *
+                    *********************************************************
+                    """);
+            toppingChoice = Console.promptForInt("Select what toppings you would like to add: ");
+
+            switch (toppingChoice) {
+
+                case 1 -> burrito.addRegularTopping(new RegularToppings("Lettuce", BigDecimal.ZERO));
+                case 2 -> burrito.addRegularTopping(new RegularToppings("Cilantro", BigDecimal.ZERO));
+                case 3 -> burrito.addRegularTopping(new RegularToppings("Onions", BigDecimal.ZERO));
+                case 4 -> burrito.addRegularTopping(new RegularToppings("Tomatoes", BigDecimal.ZERO));
+                case 5 -> burrito.addRegularTopping(new RegularToppings("Jalapenos", BigDecimal.ZERO));
+                case 6 -> burrito.addRegularTopping(new RegularToppings("Radishes", BigDecimal.ZERO));
+                case 7 -> burrito.addRegularTopping(new RegularToppings("Pico de Gallo", BigDecimal.ZERO));
+                case 8 -> burrito.addRegularTopping(new RegularToppings("Guacamole", BigDecimal.ZERO));
+                case 9 -> burrito.addRegularTopping(new RegularToppings("Corn", BigDecimal.ZERO));
+                case 0 -> System.out.println("Basic toppings finished");
+                default -> System.out.println("Error, pick a choice listed above");
+            }
+
+        } while (toppingChoice !=0);
+
+
+
+
+
+        //step four builder salsa
+
+        //asking to add regular topping of salsa
+        String salsaChoice = Console.promptForString("Would you like to add salsa? (Yes/No): ");
+
+        while (!salsaChoice.equalsIgnoreCase("yes") && !salsaChoice.equalsIgnoreCase("no")) {
+            System.out.println("Please enter a valid input.");
+            salsaChoice = Console.promptForString("Would you like salsa? (Yes/No): ");
+        }
+
+        boolean salsa = salsaChoice.equalsIgnoreCase("yes");
+        burrito.setSalsa(salsa);
+
+        //step five builder queso
+
+        //asking to add regular topping of queso
+
+        String quesoChoice = Console.promptForString("would you like to add queso: ");
+
+        while (!quesoChoice.equalsIgnoreCase("yes") && !quesoChoice.equalsIgnoreCase("no")) {
+            System.out.println("Please enter a valid input.");
+            quesoChoice = Console.promptForString("Would you like queso? (Yes/No): ");
+
+        }
+        boolean queso = quesoChoice.equalsIgnoreCase("yes");
+        burrito.setQueso(queso);
+        //summary of burrito so far
+        System.out.println("********** TACO SUMMARY **********");
+        System.out.println("Shell: " + burrito.getShell());
+
+        System.out.println("Regular Toppings:");
+
+        for (RegularToppings topping : burrito.getRegularToppings()) {
+            System.out.println("- " + topping.getName());
+        }
+
+        System.out.println("Premium Toppings: ");
+
+        for (PremiumToppings topping : burrito.getPremiumToppings()) {
+            if(topping.isExtra()){
+                System.out.println("- " + topping.getName() + " is extra");
+            } else {
+                System.out.println("- " + topping.getName());
+            }
+        }
+
+        if (burrito.isSalsa()) {
+            System.out.println("Salsa: Yes");
+        }
+        if (burrito.isQueso()) {
+            System.out.println("Queso: Yes");
+        }
+
+
+        System.out.println("Price: $" + burrito.getPrice());
+        System.out.println("**********************************");
+        //adds the order of taco into the system
+        order.addEntree(burrito);
+        System.out.println("Success! Taco has been added to the cart.");
+        System.out.println("**********************************");
+    }
 }
+
+
+
