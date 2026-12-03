@@ -597,7 +597,7 @@ do {
         boolean queso = quesoChoice.equalsIgnoreCase("yes");
         burrito.setQueso(queso);
         //summary of burrito so far
-        System.out.println("********** BURRITO SUMMARY **********");
+        System.out.println("\n********** BURRITO SUMMARY **********");
         System.out.println("Shell: " + burrito.getShell());
 
         System.out.println("Regular Toppings:");
@@ -625,11 +625,11 @@ do {
 
 
         System.out.println("Price: $" + burrito.getPrice());
-        System.out.println("**********************************");
+        System.out.println("\n**********************************");
         //adds the order of burrito into the system
         order.addEntree(burrito);
         System.out.println("Success! Burrito has been added to the cart.");
-        System.out.println("**********************************");
+        System.out.println("**********************************\n");
     }
 
     public void addDrink(Order order) {
