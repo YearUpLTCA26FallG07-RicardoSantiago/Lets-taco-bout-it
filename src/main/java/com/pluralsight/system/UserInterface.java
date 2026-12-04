@@ -854,7 +854,9 @@ do {
         }
 
         if (checkoutChoice == 1) {
-            //make reciept
+
+            ReceiptFile.saveReceiptFile(order);
+
             System.out.println("Thank you for your order! It will be out shortly");
             return true;
         } else {

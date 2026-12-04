@@ -1,0 +1,23 @@
+Date: 12/03/2026
+Time: 11:41 PM
+
+ENTREES:
+*************************
+Taco $10.10
+  Shell: Hard Shell
+*************************
+  Cilantro
+  Onions
+  Radishes
+  Pico de Gallo
+  Carne Asada (Extra)
+  Cotija (Extra)
+  Salsa: Yes
+  Queso: No
+*************************
+DRINKS:
+*************************
+SIDES:
+*************************
+
+Total: $10.10

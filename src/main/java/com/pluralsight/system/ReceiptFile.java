@@ -11,14 +11,15 @@ import com.pluralsight.entrees.Burrito;
 import com.pluralsight.toppings.PremiumToppings;
 import com.pluralsight.toppings.RegularToppings;
 import com.pluralsight.additionals.Drink;
+import com.pluralsight.additionals.ChipsAndSalsa;
 
 public class ReceiptFile {
 
-    public static void saveReceiptFile(Order order) {
+    public static boolean saveReceiptFile(Order order) {
 
         LocalDateTime now = LocalDateTime.now();
 
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM-dd-yyyy hh-mm-ss-a");
 
         String fileName = "receipts/" + now.format(formatter) + ".txt";
 
@@ -53,6 +54,8 @@ public class ReceiptFile {
                 //list the shell
                 writer.write("  Shell: " + entree.getShell());
                 writer.newLine();
+                writer.write("*************************");
+                writer.newLine();
 
                 //list reg toppings
                 for (RegularToppings topping : entree.getRegularToppings()) {
@@ -85,10 +88,57 @@ public class ReceiptFile {
                     writer.write("  Queso: No");
                 }
                 writer.newLine();
+                writer.write("*************************");
                 writer.newLine();
             }
+
+            // List drinks
+            writer.write("DRINKS:");
+            writer.newLine();
+            writer.write("*************************");
+            writer.newLine();
+
+            for (Drink drink : order.getDrinks()) {
+                writer.write(drink.getSize() + " " + drink.getName() + " $" + drink.getPrice());
+                writer.newLine();
+                writer.write("*************************");
+                writer.newLine();
+            }
+
+            // List sides
+            writer.write("SIDES:");
+            writer.newLine();
+            writer.write("*************************");
+            writer.newLine();
+
+            for (ChipsAndSalsa chips : order.getChips()) {
+
+                writer.write("Chips & Salsa $" + chips.getPrice());
+                writer.newLine();
+
+                writer.write("  Salsa: " + chips.getSalsaType());
+                writer.newLine();
+
+                if (chips.isQueso()) {
+                    writer.write("  Queso: Yes");
+                } else {
+                    writer.write("  Queso: No");
+                }
+
+                writer.newLine();
+                writer.write("*************************");
+                writer.newLine();
+            }
+
+            //Total Price
+            writer.newLine();
+            writer.write("Total: $" + order.getTotalPrice());
+            writer.newLine();
+
         } catch (IOException e) {
             System.out.println("Error saving receipt.");
+            return false;
         }
+        return true;
     }
 }

@@ -1,0 +1,25 @@
+Date: 12/03/2026
+Time: 11:44 PM
+
+ENTREES:
+*************************
+Burrito $16.15
+  Shell: Corn
+*************************
+  Lettuce
+  Cilantro
+  Onions
+  Jalapenos
+  Guacamole
+  Corn
+  Carnitas (Extra)
+  Oaxaca (Extra)
+  Salsa: Yes
+  Queso: Yes
+*************************
+DRINKS:
+*************************
+SIDES:
+*************************
+
+Total: $16.15

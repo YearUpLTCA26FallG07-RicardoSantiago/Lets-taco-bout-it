@@ -1,0 +1,26 @@
+Date: 12/03/2026
+Time: 11:54 PM
+
+ENTREES:
+*************************
+Taco $6.05
+  Shell: Corn
+*************************
+  Lettuce
+  Cilantro
+  Jalapenos
+  Radishes
+  Pico de Gallo
+  Guacamole
+  Corn
+  Pollo (Extra)
+  Queso Fresco (Extra)
+  Salsa: No
+  Queso: Yes
+*************************
+DRINKS:
+*************************
+SIDES:
+*************************
+
+Total: $6.05
