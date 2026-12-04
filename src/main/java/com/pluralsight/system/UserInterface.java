@@ -1,5 +1,7 @@
 package com.pluralsight.system;
 
+import com.pluralsight.additionals.ChipsAndSalsa;
+import com.pluralsight.entrees.Entree;
 import com.pluralsight.entrees.Taco;
 import com.pluralsight.toppings.PremiumToppings;
 import com.pluralsight.toppings.RegularToppings;
@@ -65,9 +67,8 @@ public class UserInterface {
                     *  [2] Add Burrito                                      *
                     *  [3] Add Drink                                        *
                     *  [4] Add Chips & Salsa                                *
-                    *  [5] View cart                                        *
-                    *  [6] Remove Item                                      *
-                    *  [7] Proceed To Checkout                              *
+                    *  [5] View cart                                        *                    
+                    *  [6] Proceed To Checkout                              *
                     *                                                       *
                     *********************************************************
                     *                                                       *
@@ -84,13 +85,11 @@ public class UserInterface {
 
                 case 3 -> addDrink(order);
 
-                case 4 -> System.out.println("Adding chips and salsa...");
+                case 4 -> addChipsAndSalsa(order);
 
-                case 5 -> System.out.println("Viewing cart...");
+                case 5 -> viewCart(order);
 
-                case 6 -> System.out.println("Removing item...");
-
-                case 7 -> System.out.println("Proceeding to checkout...");
+                case 6 -> System.out.println("Proceeding to checkout...");
 
                 case 0 -> System.out.println("Order canceled.");
 
@@ -682,7 +681,7 @@ do {
             default -> throw new IllegalArgumentException("Invalid drink selection");
         };
         System.out.println("""
-
+                
                 *********************************************************
                 *                    SIZE SELECTION                     *
                 *********************************************************
@@ -714,7 +713,7 @@ do {
             default -> throw new IllegalArgumentException("Invalid size selection");
         };
         //making new drink object showing it to user and adding it to the system
-        Drink drink = new Drink(name,size);
+        Drink drink = new Drink(name, size);
 
         System.out.println("********** DRINK SUMMARY **********");
         System.out.println("Drink: " + drink.getName());
@@ -724,8 +723,125 @@ do {
 
         order.addDrink(drink);
         System.out.println("Success! Drink has been added to the cart.");
+        System.out.println("**********************************\n");
+    }
+
+    public void addChipsAndSalsa(Order order) {
+
+
+
+        System.out.println("""
+                *********************************************************
+                *                CHIPS & SALSA - $1.50                  *
+                *********************************************************
+                *                                                       *
+                *  [1] Salsa Verde                                      *
+                *  [2] Salsa Roja                                       *
+                *  [3] Chipotle                                         *
+                *  [4] Habanero                                         *
+                *  [5] Extra Hot                                        *
+                *                                                       *
+                *********************************************************
+                *  [0] Cancel Chips & Salsa                             *
+                *********************************************************
+                """);
+
+        int salsaChoice = Console.promptForInt("Select which salsa you would like: ");
+
+        while (salsaChoice < 0 || salsaChoice > 5) {
+            System.out.println("Error, select an option listed above");
+            salsaChoice = Console.promptForInt("Select which salsa you would like: ");
+        }
+        // opt for no chips and salsa
+        if (salsaChoice == 0) {
+            return;
+        }
+
+        String salsa = switch (salsaChoice) {
+            case 1 -> "Salsa Verde";
+            case 2 -> "Salsa Roja";
+            case 3 -> "Chipotle";
+            case 4 -> "Habanero";
+            case 5 -> "Extra Hot";
+            default -> throw new IllegalArgumentException("Invalid salsa selection");
+        };
+
+        System.out.println("Would you like to add a side of queso for $0.50?");
+        System.out.println("[1] Yes");
+        System.out.println("[2] No");
+
+        int quesoChoice = Console.promptForInt("Enter your choice: ");
+
+        while (quesoChoice != 1 && quesoChoice != 2) {
+            System.out.println("Error, select an option listed above");
+            quesoChoice = Console.promptForInt("Enter your choice: ");
+        }
+
+        //makes the selection into a boolean
+        boolean sideQueso = quesoChoice == 1;
+
+        //making new chips object and adding it to system and shows it to customer
+        ChipsAndSalsa chips = new ChipsAndSalsa(salsa, sideQueso);
+
+        System.out.println("\n********** CHIPS & SALSA SUMMARY **********");
+        System.out.println("Salsa: " + chips.getSalsaType());
+        if (chips.isQueso()) {
+            System.out.println("With Queso: Yes");
+        }
+        System.out.println("Price: $" + chips.getPrice());
+        System.out.println("**********************************\n");
+
+        order.addChips(chips);
+
+        System.out.println("Success! Chips have been added to the cart ");
+    }
+
+    public void viewCart(Order order) {
+
+            System.out.println("\n********** YOUR CART **********");
+
+            int itemNumber = 1;
+
+            System.out.println("\nEntrees:");
+
+            //loops to determine what items are in the cart and show them
+            for (Entree entree : order.getEntrees()) {
+
+                if (entree instanceof Taco) {
+                    System.out.println("[" + itemNumber + "] Taco $" + entree.getPrice());
+
+                } else if  (entree instanceof Burrito) {
+                    System.out.println("[" + itemNumber + "] Burrito $" + entree.getPrice());
+                }
+
+                itemNumber++;
+            }
+
+
+            System.out.println("Drinks: ");
+            for (Drink drink : order.getDrinks()) {
+                System.out.println("[" + itemNumber+ "] "+ drink.getSize() +" "+ drink.getName() +" $" + drink.getPrice());
+                itemNumber++;
+            }
+            System.out.println("Sides:");
+            for (ChipsAndSalsa chips : order.getChips()) {
+                System.out.println("["+itemNumber+"] Chips and Salsa ("+chips.getSalsaType()+") $"+chips.getPrice() );
+                itemNumber++;
+            }
+            System.out.println("\n**********************************");
+        System.out.println("Total: $" +order.getTotalPrice());
         System.out.println("**********************************");
     }
+
+    public void checkout(Order order) {
+
+        System.out.println("\n********** CHECKOUT **********");
+        viewCart(order);
+
+    }
+
+
+
 }
 
 
