@@ -89,8 +89,11 @@ public class UserInterface {
 
                 case 5 -> viewCart(order);
 
-                case 6 -> System.out.println("Proceeding to checkout...");
-
+                case 6 -> {
+                    if (checkout(order)) {
+                        return;
+                    }
+                }
                 case 0 -> System.out.println("Order canceled.");
 
                 default -> System.out.println("Invalid selection. Please try again.");
@@ -833,12 +836,32 @@ do {
         System.out.println("**********************************");
     }
 
-    public void checkout(Order order) {
+    public boolean checkout(Order order) {
 
         System.out.println("\n********** CHECKOUT **********");
+
         viewCart(order);
 
-    }
+        System.out.println("Would you like to confirm your order?");
+        System.out.println("[1] Confirm Order");
+        System.out.println("[2] Return to Order Menu");
+
+        int checkoutChoice = Console.promptForInt("Enter your choice: ");
+
+        while (checkoutChoice != 1 && checkoutChoice != 2) {
+            System.out.println("Error, select an option listed above");
+            checkoutChoice = Console.promptForInt("Enter your choice: ");
+        }
+
+        if (checkoutChoice == 1) {
+            //make reciept
+            System.out.println("Thank you for your order! It will be out shortly");
+            return true;
+        } else {
+            System.out.println("Returning back to order screen\n");
+            return false;
+        }
+        }
 
 
 
